@@ -28,14 +28,8 @@ jobs:
         php: ${{ fromJSON(inputs.php-versions) }}
         db: [ pgsql, mysql ]
         method:
-          - test_install_enable_disable_remove_store
-          - test_install_enable_disable_remove_local
-          - test_install_enable_disable_enable_disable_remove_store
-          - test_install_enable_disable_enable_disable_remove_local
-          - test_install_remove_local
-          - test_install_remove_store
-          - test_bundle_install_enable_disable_remove_store
           - test_bundle_install_update_enable_disable_remove_store
+        repeat: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
         include:
           - db: pgsql
             database_url: postgres://postgres:password@127.0.0.1:5432/eccube_db
@@ -93,6 +87,11 @@ jobs:
           coverage: none
           ini-values: opcache.enable_cli=1, opcache.revalidate_freq=0
           extensions: redis
+
+      - name: Show PHP runtime settings (experiment)
+        run: |
+          php -m | grep -i -E '^(xdebug|zend opcache)$' || true
+          php -i | grep -E '^(opcache\.enable|opcache\.enable_cli|xdebug\.mode) ' || true
 
       - name: Initialize Composer
         uses: ./.github/actions/composer
@@ -181,16 +180,17 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7
         with:
-          name: plugin-install-${{ matrix.method }}-${{ matrix.db }}-traces
+          name: plugin-install-${{ matrix.method }}-${{ matrix.db }}-${{ matrix.repeat }}-traces
           path: e2e/test-results/
       - name: Upload logs
         if: failure()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a  # v7
         with:
-          name: plugin-install-${{ matrix.method }}-${{ matrix.db }}-logs
+          name: plugin-install-${{ matrix.method }}-${{ matrix.db }}-${{ matrix.repeat }}-logs
           path: var/log/
 
   plugin-update:
+    if: false
     name: Plugin Update
     runs-on: ${{ matrix.operating-system }}
     strategy:
@@ -263,6 +263,11 @@ jobs:
           coverage: none
           ini-values: opcache.enable_cli=1, opcache.revalidate_freq=0
           extensions: redis
+
+      - name: Show PHP runtime settings (experiment)
+        run: |
+          php -m | grep -i -E '^(xdebug|zend opcache)$' || true
+          php -i | grep -E '^(opcache\.enable|opcache\.enable_cli|xdebug\.mode) ' || true
 
       - name: Initialize Composer
         uses: ./.github/actions/composer
@@ -360,6 +365,7 @@ jobs:
           path: var/log/
 
   plugin-extend:
+    if: false
     name: Plugin extend
     runs-on: ${{ matrix.operating-system }}
     strategy:
@@ -433,6 +439,11 @@ jobs:
           coverage: none
           ini-values: opcache.enable_cli=1, opcache.revalidate_freq=0
           extensions: redis
+
+      - name: Show PHP runtime settings (experiment)
+        run: |
+          php -m | grep -i -E '^(xdebug|zend opcache)$' || true
+          php -i | grep -E '^(opcache\.enable|opcache\.enable_cli|xdebug\.mode) ' || true
 
       - name: Initialize Composer
         uses: ./.github/actions/composer
@@ -530,6 +541,7 @@ jobs:
           path: var/log/
 
   plugin-depend:
+    if: false
     name: Plugin depend
     runs-on: ${{ matrix.operating-system }}
     strategy:
@@ -605,6 +617,11 @@ jobs:
           coverage: none
           ini-values: opcache.enable_cli=1, opcache.revalidate_freq=0
           extensions: redis
+
+      - name: Show PHP runtime settings (experiment)
+        run: |
+          php -m | grep -i -E '^(xdebug|zend opcache)$' || true
+          php -i | grep -E '^(opcache\.enable|opcache\.enable_cli|xdebug\.mode) ' || true
 
       - name: Initialize Composer
         uses: ./.github/actions/composer
@@ -702,6 +719,7 @@ jobs:
           path: var/log/
 
   plugin-assets:
+    if: false
     name: Plugin assets
     runs-on: ${{ matrix.operating-system }}
     strategy:
@@ -767,6 +785,11 @@ jobs:
           coverage: none
           ini-values: opcache.enable_cli=1, opcache.revalidate_freq=0
           github-token: ''
+
+      - name: Show PHP runtime settings (experiment)
+        run: |
+          php -m | grep -i -E '^(xdebug|zend opcache)$' || true
+          php -i | grep -E '^(opcache\.enable|opcache\.enable_cli|xdebug\.mode) ' || true
 
       - name: Initialize Composer
         uses: ./.github/actions/composer
@@ -862,6 +885,7 @@ jobs:
           path: var/log/
 
   plugin-misc:
+    if: false
     name: Plugin misc
     runs-on: ${{ matrix.operating-system }}
     strategy:
@@ -927,6 +951,11 @@ jobs:
           coverage: none
           ini-values: opcache.enable_cli=1, opcache.revalidate_freq=0
           github-token: ''
+
+      - name: Show PHP runtime settings (experiment)
+        run: |
+          php -m | grep -i -E '^(xdebug|zend opcache)$' || true
+          php -i | grep -E '^(opcache\.enable|opcache\.enable_cli|xdebug\.mode) ' || true
 
       - name: Initialize Composer
         uses: ./.github/actions/composer
