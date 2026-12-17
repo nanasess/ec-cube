@@ -90,6 +90,11 @@ jobs:
           php-version: ${{ matrix.php }}
           extensions: redis
 
+      - name: Show PHP runtime settings (experiment)
+        run: |
+          php -m | grep -i -E '^(xdebug|zend opcache)$' || true
+          php -i | grep -E '^(opcache\.enable|opcache\.enable_cli|xdebug\.mode) ' || true
+
       - name: Initialize Composer
         uses: ./.github/actions/composer
 
@@ -256,6 +261,11 @@ jobs:
           php-version: ${{ matrix.php }}
           extensions: redis
 
+      - name: Show PHP runtime settings (experiment)
+        run: |
+          php -m | grep -i -E '^(xdebug|zend opcache)$' || true
+          php -i | grep -E '^(opcache\.enable|opcache\.enable_cli|xdebug\.mode) ' || true
+
       - name: Initialize Composer
         uses: ./.github/actions/composer
 
@@ -421,6 +431,11 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           extensions: redis
+
+      - name: Show PHP runtime settings (experiment)
+        run: |
+          php -m | grep -i -E '^(xdebug|zend opcache)$' || true
+          php -i | grep -E '^(opcache\.enable|opcache\.enable_cli|xdebug\.mode) ' || true
 
       - name: Initialize Composer
         uses: ./.github/actions/composer
@@ -590,6 +605,11 @@ jobs:
           php-version: ${{ matrix.php }}
           extensions: redis
 
+      - name: Show PHP runtime settings (experiment)
+        run: |
+          php -m | grep -i -E '^(xdebug|zend opcache)$' || true
+          php -i | grep -E '^(opcache\.enable|opcache\.enable_cli|xdebug\.mode) ' || true
+
       - name: Initialize Composer
         uses: ./.github/actions/composer
 
@@ -748,6 +768,11 @@ jobs:
           php-version: ${{ matrix.php }}
           github-token: ''
 
+      - name: Show PHP runtime settings (experiment)
+        run: |
+          php -m | grep -i -E '^(xdebug|zend opcache)$' || true
+          php -i | grep -E '^(opcache\.enable|opcache\.enable_cli|xdebug\.mode) ' || true
+
       - name: Initialize Composer
         uses: ./.github/actions/composer
 
@@ -903,6 +928,11 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           github-token: ''
+
+      - name: Show PHP runtime settings (experiment)
+        run: |
+          php -m | grep -i -E '^(xdebug|zend opcache)$' || true
+          php -i | grep -E '^(opcache\.enable|opcache\.enable_cli|xdebug\.mode) ' || true
 
       - name: Initialize Composer
         uses: ./.github/actions/composer
